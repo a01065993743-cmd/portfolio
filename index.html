@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>안현진 | 포트폴리오</title>
+  <style>
+    :root {
+      --primary: #B85042;
+      --primary-dark: #943B2F;
+      --primary-light: #D4786B;
+      --primary-soft: rgba(184, 80, 66, 0.08);
+      --secondary: #E7E8D1;
+      --secondary-dark: #D5D7B8;
+      --bg: #FAF9F4;
+      --surface: #FFFFFF;
+      --text-main: #26211F;
+      --text-sub: #5B534F;
+      --text-muted: #887E78;
+      --border: #E2DFCE;
+      --shadow-sm: 0 4px 14px rgba(38, 33, 31, 0.05);
+      --shadow-md: 0 10px 28px rgba(184, 80, 66, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-width: 960px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 상단 네비게이션 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 6px 2px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* 1. 헤더 (이름, 한 줄 소개) */
+    .hero-header {
+      background: linear-gradient(135deg, var(--secondary) 0%, #F3F3E6 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 0 68px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface);
+      color: var(--primary);
+      border: 1px solid rgba(184, 80, 66, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--primary);
+    }
+
+    .hero-name {
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .hero-name span {
+      color: var(--primary);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+      font-weight: 500;
+      color: var(--text-sub);
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 16px rgba(184, 80, 66, 0.22);
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      background-color: var(--surface);
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    /* 공통 섹션 스타일 */
+    section {
+      padding: 68px 0;
+      scroll-margin-top: 64px;
+    }
+
+    section:nth-of-type(even) {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin-top: 8px;
+      color: var(--text-sub);
+      font-size: 0.98rem;
+    }
+
+    /* 2. 소개 (About) */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-text p {
+      color: var(--text-sub);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-text strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .highlight-item {
+      background-color: var(--secondary);
+      border: 1px solid var(--secondary-dark);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .highlight-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .highlight-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* 3. 프로젝트 갤러리 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-preview {
+      background-color: var(--secondary);
+      padding: 24px 20px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* 명함 미니어처 프리뷰 */
+    .business-card-mock {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1.75 / 1;
+      background: #FCF7EA;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(38, 33, 31, 0.12);
+      border: 1px solid #EAE2CC;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-deco-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .card-front-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .card-avatar {
+      width: 68px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-slogan {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #6B5E57;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .card-dept {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #5C5552;
+    }
+
+    .card-owner {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #26211F;
+      letter-spacing: 0.08em;
+      margin: 2px 0 4px;
+    }
+
+    .card-phone {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #3E4D45;
+    }
+
+    .card-back-content {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 1;
+    }
+
+    .business-card-mock.show-back .card-front-content {
+      display: none;
+    }
+
+    .business-card-mock.show-back .card-back-content {
+      display: flex;
+    }
+
+    .univ-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1B54A6;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(27, 84, 166, 0.25);
+    }
+
+    .card-back-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #3B3633;
+    }
+
+    /* 시험 D-day 미니어처 프리뷰 */
+    .dday-mock {
+      width: 100%;
+      max-width: 320px;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.12);
+    }
+
+    .dday-mock-header {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0369A1;
+      margin-bottom: 10px;
+    }
+
+    .dday-mock-item {
+      background: #FFFFFF;
+      border: 1px solid #BAE6FD;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .dday-mock-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .dday-mock-badge {
+      min-width: 54px;
+      text-align: center;
+      padding: 5px 6px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      background: #FFF7ED;
+      color: #F97316;
+      border: 1px solid #FED7AA;
+    }
+
+    .dday-mock-badge.normal {
+      background: #F0F9FF;
+      color: #0284C7;
+      border-color: #BAE6FD;
+    }
+
+    .dday-mock-text strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #0F172A;
+    }
+
+    .dday-mock-text span {
+      font-size: 0.68rem;
+      color: #64748B;
+    }
+
+    .project-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-meta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      background-color: var(--secondary);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .project-btn {
+      width: 100%;
+      min-height: 42px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(184, 80, 66, 0.25);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .project-btn:hover {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* 4. 스킬 (Skills) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-box-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .skill-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-box-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .skill-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .skill-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .skill-level {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--secondary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .skill-detail {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    /* 5. 연락처 (Contact) */
+    .contact-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .contact-lead h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-lead p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-row {
+      background-color: rgba(231, 232, 209, 0.16);
+      border: 1px solid rgba(231, 232, 209, 0.35);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contact-row-label {
+      font-size: 0.76rem;
+      color: var(--secondary);
+      font-weight: 700;
+      display: block;
+    }
+
+    .contact-row-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .btn-copy {
+      background-color: var(--secondary);
+      color: var(--text-main);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+
+    .btn-copy:hover {
+      background-color: #FFFFFF;
+    }
+
+    /* 푸터 */
+    footer {
+      text-align: center;
+      padding: 28px 20px 36px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* D-day 체험 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 33, 31, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 1.1rem;
+      color: var(--text-sub);
+    }
+
+    .demo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .demo-form input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .demo-form input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .demo-dday {
+      font-weight: 900;
+      color: var(--primary);
+      min-width: 60px;
+      font-size: 1rem;
+    }
+
+    .demo-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .demo-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .demo-info span {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .demo-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1rem;
+      padding: 6px;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 768px) {
+      .about-grid,
+      .project-grid,
+      .skills-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-header {
+        padding: 52px 0 48px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .contact-card {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .about-card,
+      .skill-box {
+        padding: 20px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <nav class="navbar" aria-label="주요 메뉴">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-logo">안현진 포트폴리오</a>
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">스킬</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. 헤더 (이름, 한 줄 소개) -->
+  <header id="top" class="hero-header">
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        혜전대학교 간호학과 1학년
+      </div>
+      <h1 class="hero-name">안녕하세요, <span>안현진</span>입니다.</h1>
+      <p class="hero-tagline">
+        생명을 지키는 소방 공무원을 꿈꾸며, AI를 활용해 실용적인 결과물을 직접 만들어보는 간호학과 1학년 학생입니다.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">AI 프로젝트 보기</a>
+        <a href="#contact" class="btn-secondary">연락하기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 소개 -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">자기소개</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card about-text">
+            <p>
+              반갑습니다! 저는 <strong>혜전대학교 간호학과 1학년 안현진</strong>입니다.
+              위급한 순간에 가장 먼저 달려가 소중한 생명을 구하는 <strong>소방 공무원</strong>이 되는 것을 목표로 전공 공부와 체력 관리를 꾸준히 이어가고 있습니다.
+            </p>
+            <p>
+              이번 학기에는 전공 수업뿐만 아니라 생성형 AI를 직접 다루어 보는 새로운 도전을 했습니다.
+              머릿속에만 있던 아이디어를 AI와 함께 구체화하며 <strong>나만의 퍼스널 명함</strong>과 <strong>시험 D-day 카운터 웹사이트</strong>를 완성했습니다.
+            </p>
+            <p>
+              앞으로도 간호학적 전문성과 디지털·AI 활용 능력을 함께 키워, 현장과 일상 모두에서 문제를 해결하는 사람이 되고자 합니다.
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <span class="highlight-label">소속</span>
+              <span class="highlight-value">혜전대학교 간호학과 1학년</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label">진로 목표</span>
+              <span class="highlight-value">생명을 지키는 소방 공무원</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-label">이번 학기 주요 활동</span>
+              <span class="highlight-value">AI 활용 명함 디자인 &amp; 웹앱 제작</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 프로젝트 갤러리 -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Project Gallery</span>
+          <h2 class="section-title">이번 학기 AI로 만든 프로젝트</h2>
+          <p class="section-desc">실제 목표와 대학 생활에 꼭 필요한 결과물을 AI와 협업하여 제작했습니다.</p>
+        </div>
+
+        <div class="project-grid">
+          <!-- 프로젝트 1: AI 명함 -->
+          <article class="project-card">
+            <div class="project-preview">
+              <div id="businessCardMock" class="business-card-mock" aria-label="AI로 제작한 명함 미리보기">
+                <svg class="card-deco-dots" viewBox="0 0 320 180" fill="none" aria-hidden="true">
+                  <circle cx="28" cy="158" r="14" fill="#9BB8A8"/>
+                  <circle cx="52" cy="166" r="6" fill="#F29E96"/>
+                  <circle cx="275" cy="154" r="12" fill="#9BB8A8"/>
+                  <circle cx="295" cy="142" r="7" fill="#F29E96"/>
+                  <circle cx="298" cy="40" r="4" fill="#F29E96"/>
+                </svg>
+
+                <!-- 앞면 -->
+                <div class="card-front-content">
+                  <svg class="card-avatar" viewBox="0 0 80 96" fill="none" aria-hidden="true">
+                    <!-- 간단한 간호복 캐릭터 일러스트 -->
+                    <circle cx="40" cy="30" r="18" fill="#FDE2CF"/>
+                    <path d="M21 28 C21 12, 59 12, 59 28 C55 20, 25 20, 21 28 Z" fill="#5B4B44"/>
+                    <circle cx="33" cy="31" r="2" fill="#3B2F2F"/>
+                    <circle cx="47" cy="31" r="2" fill="#3B2F2F"/>
+                    <path d="M36 37 Q40 40 44 37" stroke="#C97B72" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M22 52 C22 46, 58 46, 58 52 L62 88 L18 88 Z" fill="#95B8D8"/>
+                    <path d="M32 50 Q40 66 48 50" stroke="#475569" stroke-width="2.5" fill="none"/>
+                    <rect x="28" y="64" width="24" height="22" rx="3" fill="#64748B"/>
+                    <rect x="31" y="67" width="18" height="16" rx="1.5" fill="#F8FAFC"/>
+                  </svg>
+                  <div class="card-info">
+                    <p class="card-slogan">소방 공무원을 꿈꾸는<br>간호학과생입니다. ♥</p>
+                    <p class="card-dept">혜전대학교 간호학과</p>
+                    <p class="card-owner">안 현 진</p>
+                    <p class="card-phone">☎ 010-6599-3743</p>
+                  </div>
+                </div>
+
+                <!-- 뒷면 -->
+                <div class="card-back-content">
+                  <div class="univ-emblem">혜전</div>
+                  <p class="card-back-title">혜전대학교 간호학과</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-meta">PROJECT 01 · AI DESIGN</span>
+              <h3 class="project-title">퍼스널 브랜딩 AI 명함</h3>
+              <p class="project-desc">
+                ‘소방 공무원을 꿈꾸는 간호학과생’이라는 정체성을 따뜻한 일러스트와 학교 심볼로 담아낸 양면 명함입니다. AI 이미지 생성 프롬프트를 여러 차례 다듬어 친근하고 신뢰감 있는 디자인을 완성했습니다.
+              </p>
+              <div class="project-tags">
+                <span class="tag">AI 이미지 생성</span>
+                <span class="tag">프롬프트 기획</span>
+                <span class="tag">퍼스널 브랜딩</span>
+              </div>
+              <button type="button" id="flipCardBtn" class="project-btn">명함 뒷면 보기</button>
+            </div>
+          </article>
+
+          <!-- 프로젝트 2: 시험 D-day 카운터 -->
+          <article class="project-card">
+            <div class="project-preview">
+              <div class="dday-mock" aria-label="시험 D-day 카운터 미리보기">
+                <div class="dday-mock-header">시험 D-day 카운터</div>
+                <div class="dday-mock-item">
+                  <div class="dday-mock-badge">D-3</div>
+                  <div class="dday-mock-text">
+                    <strong>전공필수 기말고사</strong>
+                    <span>가까운 날짜순 자동 정렬</span>
+                  </div>
+                </div>
+                <div class="dday-mock-item">
+                  <div class="dday-mock-badge normal">D-9</div>
+                  <div class="dday-mock-text">
+                    <strong>교양과목 시험</strong>
+                    <span>오늘/임박 시험 상태 강조</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-meta">PROJECT 02 · AI WEB APP</span>
+              <h3 class="project-title">시험 D-day 카운터 사이트</h3>
+              <p class="project-desc">
+                기말고사를 효율적으로 준비하기 위해 AI와 협업해 제작한 모바일 최적화 웹앱입니다. 시험명과 날짜를 입력하면 남은 일수를 자동 계산하고, 다가오는 시험부터 순서대로 정렬해 줍니다.
+              </p>
+              <div class="project-tags">
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">날짜 자동 계산</span>
+                <span class="tag">LocalStorage 저장</span>
+              </div>
+              <button type="button" id="openDemoBtn" class="project-btn">직접 체험해보기</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 스킬 -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Skills</span>
+          <h2 class="section-title">보유 역량 및 스킬</h2>
+          <p class="section-desc">간호학 전공 기초 위에 AI·웹 활용 역량을 더해가고 있습니다.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <div class="skill-box-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-7-4.35-9-9.5C1.5 7.5 4.5 4 8.5 4c2 0 3.5 1 3.5 1s1.5-1 3.5-1c4 0 7 3.5 5.5 7.5C19 16.65 12 21 12 21z"/>
+                </svg>
+              </div>
+              <h3 class="skill-box-title">전공 &amp; 진로 역량</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">기초 간호학 학습</span>
+                  <span class="skill-level">전공 기초</span>
+                </div>
+                <p class="skill-detail">해부·생리학 및 간호학 개론 등 필수 전공 지식 습득</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">응급·안전 마인드</span>
+                  <span class="skill-level">진로 목표</span>
+                </div>
+                <p class="skill-detail">소방 공무원 꿈을 향한 체력 관리 및 위기 대처 관심</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">소통과 공감 능력</span>
+                  <span class="skill-level">핵심 태도</span>
+                </div>
+                <p class="skill-detail">환자와 이웃의 입장에서 먼저 생각하는 따뜻한 태도</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <div class="skill-box-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="skill-box-title">AI &amp; 디지털 제작 역량</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">생성형 AI 프롬프트 설계</span>
+                  <span class="skill-level">실전 활용</span>
+                </div>
+                <p class="skill-detail">원하는 분위기와 정보를 정확히 전달해 이미지·코드 생성</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">HTML / CSS / JavaScript</span>
+                  <span class="skill-level">웹 제작</span>
+                </div>
+                <p class="skill-detail">AI와 협업하여 반응형 원페이지 및 D-day 기능 구현</p>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">GitHub Pages 배포</span>
+                  <span class="skill-level">퍼블리싱</span>
+                </div>
+                <p class="skill-detail">직접 만든 웹페이지를 github.io 주소로 온라인 공개</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 연락처 -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Contact</span>
+          <h2 class="section-title">연락처</h2>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-lead">
+            <h3>언제든 편하게 연락 주세요!</h3>
+            <p>
+              간호학과 생활, AI 프로젝트 제작 경험, 그리고 소방 공무원을 향한 진로 이야기에 대한 소통을 언제나 환영합니다.
+            </p>
+          </div>
+
+          <div class="contact-info-list">
+            <div class="contact-row">
+              <div>
+                <span class="contact-row-label">전화 / 문자</span>
+                <a href="tel:010-6599-3743" class="contact-row-value">010-6599-3743</a>
+              </div>
+              <button type="button" class="btn-copy" data-copy="010-6599-3743">번호 복사</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-row-label">소속</span>
+                <span class="contact-row-value">혜전대학교 간호학과 1학년 안현진</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 안현진 · 혜전대학교 간호학과 1학년 포트폴리오
+    </div>
+  </footer>
+
+  <!-- D-day 체험 모달 -->
+  <div id="demoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="demoModalTitle">시험 D-day 카운터 체험</h3>
+        <button type="button" id="closeDemoBtn" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+
+      <form id="demoForm" class="demo-form">
+        <input type="text" id="demoName" placeholder="시험 이름 (예: 해부학 기말고사)" maxlength="30" required />
+        <input type="date" id="demoDate" required />
+        <button type="submit" class="btn-primary">+ 시험 추가하기</button>
+      </form>
+
+      <div id="demoList" class="demo-list"></div>
+    </div>
+  </div>
+
+  <!-- 복사 알림 토스트 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 1) 명함 앞/뒷면 전환 기능
+    const businessCardMock = document.getElementById('businessCardMock');
+    const flipCardBtn = document.getElementById('flipCardBtn');
+
+    flipCardBtn.addEventListener('click', () => {
+      const isBack = businessCardMock.classList.toggle('show-back');
+      flipCardBtn.textContent = isBack ? '명함 앞면 보기' : '명함 뒷면 보기';
+    });
+
+    // 2) 연락처 복사 & 토스트 알림
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    document.querySelectorAll('.btn-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('전화번호가 복사되었습니다: ' + text);
+        } catch (err) {
+          showToast('전화번호: ' + text);
+        }
+      });
+    });
+
+    // 3) 시험 D-day 카운터 모달 미니 체험 로직
+    const demoModal = document.getElementById('demoModal');
+    const openDemoBtn = document.getElementById('openDemoBtn');
+    const closeDemoBtn = document.getElementById('closeDemoBtn');
+    const demoForm = document.getElementById('demoForm');
+    const demoName = document.getElementById('demoName');
+    const demoDate = document.getElementById('demoDate');
+    const demoList = document.getElementById('demoList');
+
+    function formatDateStr(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDiffDays(dateStr) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    const todayObj = new Date();
+    const initDay1 = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate() + 3);
+    const initDay2 = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate() + 9);
+
+    let demoExams = [
+      { id: 1, name: '전공필수 기말고사', date: formatDateStr(initDay1) },
+      { id: 2, name: '교양과목 시험', date: formatDateStr(initDay2) }
+    ];
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderDemoList() {
+      const sorted = [...demoExams].sort((a, b) => {
+        const diffA = getDiffDays(a.date);
+        const diffB = getDiffDays(b.date);
+        if (diffA >= 0 && diffB < 0) return -1;
+        if (diffA < 0 && diffB >= 0) return 1;
+        if (diffA >= 0 && diffB >= 0) return diffA - diffB;
+        return diffB - diffA;
+      });
+
+      if (sorted.length === 0) {
+        demoList.innerHTML = '<p style="text-align:center; color:#887E78; font-size:0.9rem; padding:16px 0;">등록된 시험이 없습니다. 위에서 추가해 보세요!</p>';
+        return;
+      }
+
+      demoList.innerHTML = sorted.map((exam) => {
+        const diff = getDiffDays(exam.date);
+        let dday = diff === 0 ? 'D-DAY' : (diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`);
+        return `
+          <div class="demo-item">
+            <span class="demo-dday">${dday}</span>
+            <div class="demo-info">
+              <strong>${escapeHtml(exam.name)}</strong>
+              <span>${exam.date}</span>
+            </div>
+            <button type="button" class="demo-del" data-id="${exam.id}" aria-label="삭제">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    demoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = demoName.value.trim();
+      const date = demoDate.value;
+      if (!name || !date) return;
+      demoExams.push({ id: Date.now(), name, date });
+      demoName.value = '';
+      renderDemoList();
+    });
+
+    demoList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.demo-del');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      demoExams = demoExams.filter((item) => item.id !== id);
+      renderDemoList();
+    });
+
+    openDemoBtn.addEventListener('click', () => {
+      demoDate.value = formatDateStr(new Date());
+      renderDemoList();
+      demoModal.classList.add('open');
+    });
+
+    closeDemoBtn.addEventListener('click', () => {
+      demoModal.classList.remove('open');
+    });
+
+    demoModal.addEventListener('click', (e) => {
+      if (e.target === demoModal) {
+        demoModal.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
